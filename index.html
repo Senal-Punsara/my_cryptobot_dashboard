@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crypto Signal Bot Dashboard</title>
+    <meta http-equiv="Cache-Control" content="no-store">
+    <link rel="stylesheet" href="./styles.css?v=2">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Crypto Signal Bot</h1>
+        <p id="connection-status">Dashboard loading</p>
+      </div>
+      <div class="api-controls">
+        <input id="api-base" type="url" placeholder="API base URL">
+        <input id="api-token" type="password" placeholder="API token">
+        <button id="save-settings" type="button">Save</button>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab active" data-view="overview">Overview</button>
+      <button class="tab" data-view="open-trades">Open Trades</button>
+      <button class="tab" data-view="trade-detail">Trade Detail</button>
+      <button class="tab" data-view="signals">Signals History</button>
+      <button class="tab" data-view="performance">Performance</button>
+      <button class="tab" data-view="bot-runs">Bot Runs</button>
+    </nav>
+
+    <main>
+      <section id="overview" class="view active">
+        <div class="metric-grid" id="overview-metrics"></div>
+      </section>
+
+      <section id="open-trades" class="view">
+        <div class="section-toolbar">
+          <input id="open-symbol" placeholder="Symbol filter">
+          <button data-action="load-open-trades" type="button">Apply</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Direction</th>
+                <th>Status</th>
+                <th>Entry</th>
+                <th>Stop</th>
+                <th>TP Progress</th>
+                <th>Opened</th>
+              </tr>
+            </thead>
+            <tbody id="open-trades-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="trade-detail" class="view">
+        <div class="section-toolbar">
+          <input id="trade-id" placeholder="Trade ID">
+          <button data-action="load-trade-detail" type="button">Load Trade</button>
+        </div>
+        <div id="trade-detail-content" class="detail-panel"></div>
+      </section>
+
+      <section id="signals" class="view">
+        <div class="section-toolbar">
+          <input id="signals-symbol" placeholder="Symbol">
+          <select id="signals-direction">
+            <option value="">Any direction</option>
+            <option value="LONG">LONG</option>
+            <option value="SHORT">SHORT</option>
+          </select>
+          <button data-action="load-signals" type="button">Apply</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Symbol</th>
+                <th>Direction</th>
+                <th>Confidence</th>
+                <th>Entry</th>
+                <th>Stop</th>
+                <th>Targets</th>
+              </tr>
+            </thead>
+            <tbody id="signals-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button data-action="signals-prev" type="button">Previous</button>
+          <span id="signals-page">Page 1</span>
+          <button data-action="signals-next" type="button">Next</button>
+        </div>
+      </section>
+
+      <section id="performance" class="view">
+        <div class="metric-grid" id="performance-metrics"></div>
+        <div class="split">
+          <div>
+            <h2>By Symbol</h2>
+            <div id="performance-symbols"></div>
+          </div>
+          <div>
+            <h2>Close Reasons</h2>
+            <div id="performance-reasons"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bot-runs" class="view">
+        <div class="section-toolbar">
+          <input id="runs-symbol" placeholder="Symbol">
+          <label class="checkbox">
+            <input id="runs-signals-only" type="checkbox">
+            Signals only
+          </label>
+          <button data-action="load-bot-runs" type="button">Apply</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Symbol</th>
+                <th>Direction</th>
+                <th>Confidence</th>
+                <th>Generated</th>
+                <th>Reason</th>
+                <th>Duration</th>
+              </tr>
+            </thead>
+            <tbody id="bot-runs-body"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button data-action="runs-prev" type="button">Previous</button>
+          <span id="runs-page">Page 1</span>
+          <button data-action="runs-next" type="button">Next</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js?v=2"></script>
+  </body>
+</html>
