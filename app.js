@@ -7,14 +7,28 @@ const state = {
   signalsLastCount: 0,
   runsSkip: 0,
   runsLimit: 100,
-  runsLastCount: 0
+  runsLastCount: 0,
+  showSriLankaTime: localStorage.getItem('dashboardShowSriLankaTime') === 'true'
 };
 
 const $ = (selector) => document.querySelector(selector);
 
 function fmtDate(value) {
   if (!value) return '-';
-  return new Date(value).toLocaleString();
+  const date = parseUtcDate(value);
+  if (Number.isNaN(date.getTime())) return '-';
+  const options = state.showSriLankaTime
+    ? { timeZone: 'Asia/Colombo', timeZoneName: 'short' }
+    : {};
+  return date.toLocaleString(undefined, options);
+}
+
+function parseUtcDate(value) {
+  if (value instanceof Date) return value;
+  if (typeof value !== 'string') return new Date(value);
+
+  const hasTimezone = /(?:Z|[+-]\d{2}:?\d{2})$/.test(value);
+  return new Date(hasTimezone ? value : `${value}Z`);
 }
 
 function fmtNum(value, digits = 2) {
@@ -229,8 +243,10 @@ async function refreshActiveView() {
 function saveSettings() {
   state.apiBase = $('#api-base').value.trim().replace(/\/$/, '') || state.apiBase;
   state.apiToken = $('#api-token').value.trim();
+  state.showSriLankaTime = $('#sl-time-toggle').checked;
   localStorage.setItem('dashboardApiBase', state.apiBase);
   localStorage.setItem('dashboardApiToken', state.apiToken);
+  localStorage.setItem('dashboardShowSriLankaTime', String(state.showSriLankaTime));
   refreshActiveView().catch((error) => setStatus(error.message, false));
 }
 
@@ -301,4 +317,5 @@ document.addEventListener('click', (event) => {
 
 $('#api-base').value = state.apiBase;
 $('#api-token').value = state.apiToken;
+$('#sl-time-toggle').checked = state.showSriLankaTime;
 refreshActiveView().catch((error) => setStatus(error.message, false));
