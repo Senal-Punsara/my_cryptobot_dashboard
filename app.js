@@ -19,7 +19,7 @@ function fmtDate(value) {
   if (Number.isNaN(date.getTime())) return '-';
   const options = state.showSriLankaTime
     ? { timeZone: 'Asia/Colombo', timeZoneName: 'short' }
-    : {};
+    : { timeZone: 'UTC', timeZoneName: 'short' };
   return date.toLocaleString(undefined, options);
 }
 
